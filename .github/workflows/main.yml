@@ -1,0 +1,26 @@
+name: CI/CD Build Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Check Backend Syntax
+        run: |
+          cd backend
+          python3 -m py_compile main.py
+
+      - name: Check Frontend Build
+        run: |
+          cd frontend
+          npm install
+          # Hum sirf check kar rahe hain ki build error toh nahi hai
+          npm run build --if-present

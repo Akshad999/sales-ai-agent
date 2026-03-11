@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+python-multipart
+google-generativeai
+sendgrid
+python-dotenv
+openpyxl
+
+
+//backend start...python -m uvicorn main:app --reload
